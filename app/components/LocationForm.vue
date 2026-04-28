@@ -1,46 +1,50 @@
 <template>
-  <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-    <div class="bg-white text-black rounded-lg shadow-lg p-6 w-96 relative">
-      <button class="absolute top-2 right-2" @click="$emit('close')">✖</button>
+  <Teleport to="body">
+    <div class="fixed inset-0 z-50 flex items-center justify-center">
+      
+      <!-- Backdrop -->
+      <div
+        class="absolute inset-0 bg-black bg-opacity-60"
+        @click="$emit('close')"
+      ></div>
 
-      <h2 class="text-xl font-bold mb-4">
-        Select Location for: {{ selectedMovie?.title }}
-      </h2>
+      <!-- Modal -->
+      <div class="relative bg-white rounded-xl p-6 w-full max-w-md shadow-xl">
+        <button
+          class="absolute top-3 right-3 text-gray-500 hover:text-black"
+          @click="$emit('close')"
+        >
+          ✕
+        </button>
 
-      <!-- Location -->
-      <label class="block mb-2">Location</label>
-      <select v-model="location" class="w-full p-2 border rounded mb-4">
-        <option>Ahmedabad</option>
-        <option>Gandhinagar</option>
-        <option>Mumbai</option>
-        <option>Delhi</option>
-      </select>
+        <h2 class="text-lg font-semibold mb-4">
+          Select Location for: {{ selectedMovie.title }}
+        </h2>
 
-      <!-- Cinema -->
-      <label class="block mb-2">Cinema</label>
-      <select v-model="cinema" class="w-full p-2 border rounded mb-4">
-        <option>PVR Cinemas</option>
-        <option>INOX</option>
-        <option>Cinepolis</option>
-      </select>
+        <div class="space-y-4">
+          <select class="w-full border rounded p-2">
+            <option>Ahmedabad</option>
+          </select>
 
-      <button
-        class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
-        @click="$emit('next', { location, cinema })"
-      >
-        Book Now
-      </button>
+          <select class="w-full border rounded p-2">
+            <option>PVR Cinemas</option>
+          </select>
+
+          <button
+            class="w-full bg-blue-600 text-white py-2 rounded"
+            @click="$emit('next')"
+          >
+            Book Now
+          </button>
+        </div>
+      </div>
+
     </div>
-  </div>
+  </Teleport>
 </template>
 
 <script setup>
-import { ref } from 'vue'
-
 defineProps({
   selectedMovie: Object
 })
-
-const location = ref('Ahmedabad')
-const cinema = ref('PVR Cinemas')
 </script>

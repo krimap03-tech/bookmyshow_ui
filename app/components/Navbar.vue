@@ -48,11 +48,11 @@
   to="/signup"
   class="text-gray-700 font-medium hover:text-red-500 bg-red-500  px-4 py-1 rounded-md"
 >
-  Sign in
+  Sign up
 </NuxtLink>
 
 
-      <NuxtLink to="/login" class="text-sm font-medium text-gray-700 hover:text-red-500">Login</NuxtLink>
+      <!-- <NuxtLink to="/login" class="text-sm font-medium text-gray-700 hover:text-red-500">Login</NuxtLink> -->
 
       <button class="text-gray-700 text-2xl font-bold">☰</button>
     </div>

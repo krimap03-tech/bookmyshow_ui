@@ -17,7 +17,7 @@ onMounted(async () => {
     <div class="grid grid-cols-3 gap-4">
       <div v-for="movie in movies" :key="movie.id" class="p-4 border rounded">
         <img :src="movie.poster" alt="Poster" />
-        <h2>{{ movie.title }}</h2>
+        <h2>{{ movie }}</h2>
         <p>{{ movie.genre }}</p>
       </div>
     </div>

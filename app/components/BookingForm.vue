@@ -1,5 +1,6 @@
 <template>
-  <div class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50">
+   <Teleport to="body">
+      <div class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50">
     <div class="bg-white text-gray-800 rounded-2xl shadow-2xl w-[500px] relative overflow-hidden max-h-[calc(100vh-100px)] overflow-y-auto">
       
       <!-- Close Button -->
@@ -48,7 +49,7 @@
         <!-- Seats -->
         <label class="block mb-2 font-semibold">Seat Type</label>
         <select 
-          v-model="seatType" 
+          v-model="seats" 
           class="w-full p-3 border rounded-lg mb-4 focus:ring-2 focus:ring-indigo-500"
         >
           <option value="Silver">Silver (₹150)</option>
@@ -71,7 +72,7 @@
           <p><span class="font-semibold">Movie:</span> {{ selectedMovie?.title}}</p>
           <p><span class="font-semibold">Date:</span> {{ date || "Not selected" }}</p>
           <p><span class="font-semibold">Time:</span> {{ showTime }}</p>
-          <p><span class="font-semibold">Seats:</span> {{ seatType }} × {{ tickets }}</p>
+          <p><span class="font-semibold">Seats:</span> {{ seats }} × {{ tickets }}</p>
           <p class="font-bold text-lg mt-2">
             Total: ₹{{ totalPrice }}
           </p>
@@ -87,14 +88,20 @@
       </div>
     </div>
   </div>
+  </Teleport>
 </template>
 
 <script setup>
 import { ref, computed } from "vue"
 
 const props = defineProps({
-  selectedMovie: Object,
+  selectedMovie: {
+    type: Object,
+    required: true
+  }
 })
+
+const emit = defineEmits(["close", "proceed"])
 
 const date = ref("")
 const showTime = ref("10:00 AM")
@@ -104,32 +111,38 @@ const tickets = ref(1)
 const seatPrices = {
   Silver: 150,
   Gold: 250,
-  Platinum: 400,
+  Platinum: 400
 }
 
 const totalPrice = computed(() => {
   return seatPrices[seatType.value] * tickets.value
 })
 
-const emit = defineEmits(['close', 'proceed'])
+// ✅ ALWAYS RETURN ARRAY
+const generateSeats = () => {
+  return Array.from({ length: tickets.value }, (_, i) => {
+    return `${seatType.value[0]}${i + 1}` // S1, S2, G1...
+  })
+}
 
 const proceed = () => {
-  
-  console.log("Proceed clicked")
-  if(!props.selectedMovie)return
-  console.log("Selected Movie:", props.selectedMovie)
-  const bookingDetails = {
-    movie: props.selectedMovie,
-    date: date.value,
-    time: showTime.value,
-    seatType: seatType.value,
-    tickets: tickets.value,
-    total: totalPrice.value,
+  if (!props.selectedMovie?.id) {
+    alert("Movie ID missing")
+    return
   }
-  console.log("Proceeding with booking:", bookingDetails)
-  // Here you can emit or route to a payment page
 
-    emit('proceed', bookingDetails)
-  console.log("Emitted proceed with details:", bookingDetails)
+  const bookingDetails = {
+    movie: {
+      id: props.selectedMovie.id,
+      title: props.selectedMovie.title
+    },
+    time: showTime.value,
+    seats: generateSeats(),   // ✅ ARRAY (FIX)
+    total: totalPrice.value
+  }
+
+  console.log("Proceeding with booking:", bookingDetails)
+
+  emit("proceed", bookingDetails)
 }
 </script>
